@@ -1,0 +1,162 @@
+{
+  "index": {
+    "tracked_repo_files": 120,
+    "captured_files": 59,
+    "files_by_kind": {
+      "markdown": 14,
+      "python": 45
+    },
+    "physical_lines_by_kind": {
+      "markdown": 1070,
+      "python": 9695
+    },
+    "nodes": 495,
+    "edges": 3190,
+    "edges_by_resolution": {
+      "resolved": 748,
+      "unresolved": 2407,
+      "inferred": 35
+    },
+    "chunks": 610,
+    "seconds": 177.80112710001413,
+    "vector_ready": true,
+    "diagnostics": []
+  },
+  "retrieval": {
+    "keyword": {
+      "questions": 12,
+      "hits": 9,
+      "recall_at_5": 0.75,
+      "mrr_at_5": 0.5555555555555555,
+      "first_sweep_latency": {
+        "samples": 12,
+        "median_ms": 16.37319999281317,
+        "p95_ms": 208.41429999563843
+      },
+      "warm_latency": {
+        "samples": 24,
+        "median_ms": 15.838649997022003,
+        "p95_ms": 194.4802000070922
+      },
+      "valid_source_spans": 60,
+      "source_spans": 60
+    },
+    "vector": {
+      "questions": 12,
+      "hits": 9,
+      "recall_at_5": 0.75,
+      "mrr_at_5": 0.6666666666666666,
+      "first_sweep_latency": {
+        "samples": 12,
+        "median_ms": 109.61095000675414,
+        "p95_ms": 318.7423000053968
+      },
+      "warm_latency": {
+        "samples": 24,
+        "median_ms": 111.92004999611527,
+        "p95_ms": 321.98400000925176
+      },
+      "valid_source_spans": 60,
+      "source_spans": 60
+    },
+    "hybrid": {
+      "questions": 12,
+      "hits": 11,
+      "recall_at_5": 0.9166666666666666,
+      "mrr_at_5": 0.6722222222222222,
+      "first_sweep_latency": {
+        "samples": 12,
+        "median_ms": 107.49994999787305,
+        "p95_ms": 351.8532000016421
+      },
+      "warm_latency": {
+        "samples": 24,
+        "median_ms": 97.85654999723192,
+        "p95_ms": 245.1674999902025
+      },
+      "valid_source_spans": 60,
+      "source_spans": 60
+    },
+    "graph": {
+      "questions": 12,
+      "hits": 9,
+      "recall_at_5": 0.75,
+      "mrr_at_5": 0.6944444444444443,
+      "first_sweep_latency": {
+        "samples": 12,
+        "median_ms": 103.49224998208228,
+        "p95_ms": 298.28260000795126
+      },
+      "warm_latency": {
+        "samples": 24,
+        "median_ms": 102.63060001307167,
+        "p95_ms": 279.4362000131514
+      },
+      "valid_source_spans": 60,
+      "source_spans": 60
+    }
+  },
+  "safety": {
+    "cases": 20,
+    "supported_cases": 18,
+    "unsupported_cases": 2,
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "precision": 0.875,
+    "recall": 0.875,
+    "false_positive_rate": 0.0,
+    "negative_cases": 10,
+    "review_latency": {
+      "samples": 20,
+      "median_ms": 20.37864999147132,
+      "p95_ms": 31.354500009911135
+    },
+    "index_plus_review_latency": {
+      "samples": 20,
+      "median_ms": 311.9656999770086,
+      "p95_ms": 405.70709996973164
+    },
+    "impact": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "optimisation": {
+    "function": "whisperer.safety.diff_symbols",
+    "production_modified": false,
+    "equivalence_cases": 24,
+    "equivalent": true,
+    "nodes": 495,
+    "before": {
+      "samples": 9,
+      "median_ms": 21.263300004648045,
+      "p95_ms": 28.92849998897873
+    },
+    "after": {
+      "samples": 9,
+      "median_ms": 0.9149000106845051,
+      "p95_ms": 1.3970000145491213
+    },
+    "speedup": 23.24111898166815,
+    "complexity_before": "O(n^2)",
+    "complexity_after": "O(n) expected; O(n) extra memory"
+  },
+  "generation": {
+    "external_enabled": false,
+    "status": "generation_unavailable",
+    "offline_ask_seconds": 0.07063709999783896,
+    "fresh_answer_citation_accuracy": null
+  },
+  "limitations": [
+    "12 authored development questions; not held-out or a large-repository benchmark.",
+    "Recall@5 is question hit rate: at least one returned chunk contains the labelled definition line.",
+    "20 controlled changes, not bugs discovered in production history; two unsupported changes excluded from supported accuracy.",
+    "Source-span round-trip validity is separate from answer semantic correctness.",
+    "No external model called. Optimisation is an isolated manually authored candidate, not an agent suggestion or deployed change.",
+    "Index time includes cold local model startup and any first model download; not environment dependency installation."
+  ]
+}

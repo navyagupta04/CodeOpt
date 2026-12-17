@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "question": "How are immutable source bytes captured from a Git repository?",
+    "path": "backend/whisperer/repo/__init__.py",
+    "line": 270,
+    "symbol": "_capture_files"
+  },
+  {
+    "id": 2,
+    "question": "Where does register_repo validate and register local or public repositories?",
+    "path": "backend/whisperer/repo/__init__.py",
+    "line": 218,
+    "symbol": "register_repo"
+  },
+  {
+    "id": 3,
+    "question": "How does build_graph collect Python definitions and resolve their edges?",
+    "path": "backend/whisperer/graph/__init__.py",
+    "line": 464,
+    "symbol": "build_graph"
+  },
+  {
+    "id": 4,
+    "question": "How are long source chunks split with overlapping line ranges?",
+    "path": "backend/whisperer/retrieval/__init__.py",
+    "line": 63,
+    "symbol": "_split_long_chunk"
+  },
+  {
+    "id": 5,
+    "question": "Where is BM25 keyword retrieval implemented?",
+    "path": "backend/whisperer/retrieval/__init__.py",
+    "line": 215,
+    "symbol": "search_fts"
+  },
+  {
+    "id": 6,
+    "question": "How does rrf_fuse combine keyword and vector ranks?",
+    "path": "backend/whisperer/retrieval/__init__.py",
+    "line": 344,
+    "symbol": "rrf_fuse"
+  },
+  {
+    "id": 7,
+    "question": "Where are query embeddings encoded and searched in Chroma?",
+    "path": "backend/whisperer/retrieval/__init__.py",
+    "line": 321,
+    "symbol": "search_vector"
+  },
+  {
+    "id": 8,
+    "question": "How does graph_expand add evidence from resolved one hop neighbors?",
+    "path": "backend/whisperer/retrieval/__init__.py",
+    "line": 363,
+    "symbol": "graph_expand"
+  },
+  {
+    "id": 9,
+    "question": "How does diff_symbols classify added removed and modified functions?",
+    "path": "backend/whisperer/safety/__init__.py",
+    "line": 61,
+    "symbol": "diff_symbols"
+  },
+  {
+    "id": 10,
+    "question": "Where are direct call arguments checked against a changed signature?",
+    "path": "backend/whisperer/safety/__init__.py",
+    "line": 174,
+    "symbol": "check_s03_arg_mismatch"
+  },
+  {
+    "id": 11,
+    "question": "How does impact_paths_from find bounded reverse dependency paths?",
+    "path": "backend/whisperer/safety/__init__.py",
+    "line": 290,
+    "symbol": "impact_paths_from"
+  },
+  {
+    "id": 12,
+    "question": "Where is explicit source sharing opt in enforced before generating an answer?",
+    "path": "backend/whisperer/qa/__init__.py",
+    "line": 331,
+    "symbol": "ask"
+  }
+]

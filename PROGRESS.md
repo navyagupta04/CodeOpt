@@ -1,5 +1,33 @@
 # Progress
 
+## Project metrics run — 2026-12-15
+
+- Benchmarked commit `d2416c5` locally. Added a reproducible development benchmark
+  in `eval/run_project_metrics.py`; production behavior is unchanged.
+- Captured 59 Python/Markdown files (9,695 Python physical lines), 495 nodes,
+  3,190 edge records, 748 resolved edges and 610 chunks in 177.80 s including
+  initial embedding-model download/startup. Structural-only indexing: 5.57 s.
+- Twelve project questions: hybrid Recall@5 91.7%, BM25/vector/graph each 75%.
+  Hybrid warm median latency 97.9 ms. All 240 retrieved source spans round-tripped.
+- Twenty controlled edits: 8 correct findings, no false findings, 3 missed
+  unsupported defects; overall finding recall 72.7%, unsafe-edit detection 7/10.
+  Supported-only finding precision/recall 100%; safe-edit false positives 0/10.
+  Four simple-fixture reverse dependencies were retrieved without extras.
+- Full-project mutation probes caught 1/2 changes. A cross-file caller was missed
+  because `backend.whisperer.service.read_source` and the imported
+  `whisperer.service.read_source` do not resolve to the same symbol. This remains
+  an unresolved limitation. Full-project review medians: 153.5–158.3 ms.
+- One isolated, manually authored symbol-diff optimisation was checked across
+  24 equivalence cases: 21.263 ms to 0.915 ms median (23.24x), O(n²) to expected
+  O(n). It is not applied to production or counted as an agent-generated suggestion.
+- No external model called; fresh answer citation accuracy is unmeasured. The
+  prior public-demo run separately records 6/6 cited answers with 15/15 valid spans.
+- Verification: 69 tests passed, 1 skipped; benchmark Ruff checks passed;
+  corrected safety scoring independently reproduced the reviewed counts.
+- Evidence and scope: [report](eval/results/project-20261215/README.md) and
+  [reviewed metrics](eval/results/project-20261215/metrics-reviewed.json). Original
+  raw metrics and label corrections are preserved separately, not overwritten.
+
 ## Local web workspace authentication
 
 - Added one-time owner sign-up, email/password sign-in, and sign-out in the

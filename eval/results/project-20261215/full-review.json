@@ -1,0 +1,212 @@
+{
+  "baseline_index_seconds": 5.567460799997207,
+  "nodes": 495,
+  "cases": [
+    {
+      "name": "cross_file_required_parameter",
+      "path": "backend/whisperer/service.py",
+      "before": "def read_source(snapshot_id: str, path: str, start: int | None, end: int | None) -> dict:",
+      "after": "def read_source(snapshot_id: str, path: str, start: int | None, end: int | None, benchmark_required) -> dict:",
+      "expected_rule": "S03",
+      "expected_path": "backend/whisperer/api.py",
+      "expected_line": 170,
+      "detected": false,
+      "current_index_seconds": 3.0739427999942563,
+      "review_latency": {
+        "samples": 5,
+        "median_ms": 158.3424999844283,
+        "p95_ms": 226.88589998870157
+      },
+      "report": {
+        "report_id": "report_5eba09ffba4e4e03",
+        "repo_id": "repo_271a7cc3ac544834",
+        "base_snapshot_id": "snap_9364736167e346c6",
+        "current_snapshot_id": "snap_d64454bd57d64446",
+        "changed_symbols": [
+          {
+            "symbol_id": "sym_4100b8833bf31dec",
+            "qualified_name": "backend.whisperer.service",
+            "change": "modified"
+          },
+          {
+            "symbol_id": "sym_e3c1de652b27872c",
+            "qualified_name": "backend.whisperer.service.read_source",
+            "change": "modified"
+          },
+          {
+            "symbol_id": "sym_caf2fed58e84a7cd",
+            "qualified_name": "backend/whisperer/service.py",
+            "change": "modified"
+          }
+        ],
+        "findings": [],
+        "impact_paths": [],
+        "test_candidates": [],
+        "diagnostics": [],
+        "coverage_unknowns": {
+          "unresolved_base_edges": 2442,
+          "unresolved_current_edges": 2442
+        },
+        "truncated": false,
+        "created_at": "2026-12-15T16:08:40.751411"
+      }
+    },
+    {
+      "name": "same_file_required_parameter",
+      "path": "backend/whisperer/safety/__init__.py",
+      "before": "def diff_symbols(old_nodes: list[Node], new_nodes: list[Node]) -> SymbolDiff:",
+      "after": "def diff_symbols(old_nodes: list[Node], new_nodes: list[Node], benchmark_required) -> SymbolDiff:",
+      "expected_rule": "S03",
+      "expected_path": "backend/whisperer/safety/__init__.py",
+      "expected_line": 451,
+      "detected": true,
+      "current_index_seconds": 1.9658313000109047,
+      "review_latency": {
+        "samples": 5,
+        "median_ms": 153.50529999705032,
+        "p95_ms": 230.49549999996088
+      },
+      "report": {
+        "report_id": "report_f372dcec956c4a22",
+        "repo_id": "repo_271a7cc3ac544834",
+        "base_snapshot_id": "snap_9364736167e346c6",
+        "current_snapshot_id": "snap_35fba4a6ce934fc1",
+        "changed_symbols": [
+          {
+            "symbol_id": "sym_fbfc34cd2f967ea3",
+            "qualified_name": "backend.whisperer.safety",
+            "change": "modified"
+          },
+          {
+            "symbol_id": "sym_44b8c099bc3ec64b",
+            "qualified_name": "backend.whisperer.safety.diff_symbols",
+            "change": "modified"
+          },
+          {
+            "symbol_id": "sym_c4cd8373454e7de6",
+            "qualified_name": "backend/whisperer/safety/__init__.py",
+            "change": "modified"
+          }
+        ],
+        "findings": [
+          {
+            "finding_id": "finding_b1535cde2b064a01",
+            "rule_id": "S03",
+            "classification": "confirmed",
+            "severity": "medium",
+            "explanation": "backend.whisperer.safety.diff_symbols: Missing required arguments: benchmark_required",
+            "base_evidence": [
+              {
+                "path": "backend/whisperer/safety/__init__.py",
+                "span": [
+                  451,
+                  451
+                ]
+              }
+            ],
+            "current_evidence": [
+              {
+                "path": "backend/whisperer/safety/__init__.py",
+                "span": [
+                  451,
+                  451
+                ]
+              }
+            ],
+            "affected_symbol_ids": [
+              "sym_44b8c099bc3ec64b"
+            ],
+            "reason": "Missing required arguments: benchmark_required"
+          }
+        ],
+        "impact_paths": [
+          {
+            "affected_symbol": "backend.whisperer.safety.diff_symbols",
+            "reachable_symbol": "backend.whisperer.safety.analyze_changes",
+            "distance": 1,
+            "path": [
+              "backend.whisperer.safety.diff_symbols",
+              "backend.whisperer.safety.analyze_changes"
+            ],
+            "evidence": [
+              {
+                "edge_id": "edge_649614be9686de56",
+                "kind": "CALLS",
+                "path": "backend/whisperer/safety/__init__.py",
+                "span": [
+                  451,
+                  451
+                ]
+              }
+            ],
+            "classification": "potential",
+            "graph": "base",
+            "cap_reached": false
+          },
+          {
+            "affected_symbol": "backend.whisperer.safety.diff_symbols",
+            "reachable_symbol": "backend.whisperer.safety.analyze_changes",
+            "distance": 1,
+            "path": [
+              "backend.whisperer.safety.diff_symbols",
+              "backend.whisperer.safety.analyze_changes"
+            ],
+            "evidence": [
+              {
+                "edge_id": "edge_649614be9686de56",
+                "kind": "CALLS",
+                "path": "backend/whisperer/safety/__init__.py",
+                "span": [
+                  451,
+                  451
+                ]
+              }
+            ],
+            "classification": "potential",
+            "graph": "current",
+            "cap_reached": false
+          }
+        ],
+        "test_candidates": [
+          {
+            "affected_symbol": "backend.whisperer.safety",
+            "test_symbol": "tests.unit.test_safety._make_symbol_id",
+            "confidence": "low",
+            "reason": "Filename/symbol naming heuristic"
+          },
+          {
+            "affected_symbol": "backend.whisperer.safety",
+            "test_symbol": "tests.unit.test_safety._make_snapshot_id",
+            "confidence": "low",
+            "reason": "Filename/symbol naming heuristic"
+          },
+          {
+            "affected_symbol": "backend.whisperer.safety",
+            "test_symbol": "tests.unit.test_safety._make_repo_id",
+            "confidence": "low",
+            "reason": "Filename/symbol naming heuristic"
+          },
+          {
+            "affected_symbol": "backend.whisperer.safety",
+            "test_symbol": "tests.unit.test_safety._make_node",
+            "confidence": "low",
+            "reason": "Filename/symbol naming heuristic"
+          },
+          {
+            "affected_symbol": "backend.whisperer.safety",
+            "test_symbol": "tests.unit.test_safety._make_edge",
+            "confidence": "low",
+            "reason": "Filename/symbol naming heuristic"
+          }
+        ],
+        "diagnostics": [],
+        "coverage_unknowns": {
+          "unresolved_base_edges": 2442,
+          "unresolved_current_edges": 2442
+        },
+        "truncated": false,
+        "created_at": "2026-12-15T16:08:43.527323"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "commit": "d2416c5f53471c65c29de974865bdf7a45134919",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "logical_cpus": 16,
+  "source": "D:\\CodeOpt\\CodeOpt",
+  "external_generation": false,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "benchmark_sha256": "bd155132d6f4ec3e63287cf2b17458a0af556d6bca09431044836fa5c7abff75",
+  "versions": {
+    "pydantic": "2.14.4",
+    "networkx": "3.6.1",
+    "chromadb": "1.5.9",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.15.0"
+  }
+}

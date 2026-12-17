@@ -1,0 +1,20 @@
+[
+  {
+    "name": "cross_file_required_parameter",
+    "path": "backend/whisperer/service.py",
+    "before": "def read_source(snapshot_id: str, path: str, start: int | None, end: int | None) -> dict:",
+    "after": "def read_source(snapshot_id: str, path: str, start: int | None, end: int | None, benchmark_required) -> dict:",
+    "expected_rule": "S03",
+    "expected_path": "backend/whisperer/api.py",
+    "expected_line": 170
+  },
+  {
+    "name": "same_file_required_parameter",
+    "path": "backend/whisperer/safety/__init__.py",
+    "before": "def diff_symbols(old_nodes: list[Node], new_nodes: list[Node]) -> SymbolDiff:",
+    "after": "def diff_symbols(old_nodes: list[Node], new_nodes: list[Node], benchmark_required) -> SymbolDiff:",
+    "expected_rule": "S03",
+    "expected_path": "backend/whisperer/safety/__init__.py",
+    "expected_line": 451
+  }
+]

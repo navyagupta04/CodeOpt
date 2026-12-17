@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "checked": "Corrected runner reproduces audited safety metrics",
+  "metrics": {
+    "cases": 20,
+    "supported_cases": 16,
+    "unsupported_cases": 4,
+    "tp": 8,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.7272727272727273,
+    "supported_accuracy": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "unsafe_edits": 10,
+    "unsafe_edits_detected": 7,
+    "unsafe_edit_detection_recall": 0.7,
+    "false_positive_rate": 0.0,
+    "negative_cases": 10,
+    "review_latency": {
+      "samples": 20,
+      "median_ms": 23.08615001675207,
+      "p95_ms": 31.5136999997776
+    },
+    "index_plus_review_latency": {
+      "samples": 20,
+      "median_ms": 272.5875499891117,
+      "p95_ms": 328.5203999839723
+    },
+    "impact": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  }
+}

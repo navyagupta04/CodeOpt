@@ -1,0 +1,220 @@
+[
+  [
+    "removed_local",
+    {
+      "legacy.py": "def render():\n    return old()\n"
+    },
+    [
+      [
+        "S01",
+        "legacy.py"
+      ]
+    ],
+    "supported"
+  ],
+  [
+    "broken_import",
+    {
+      "settings.py": "# removed\n"
+    },
+    [
+      [
+        "S01",
+        "config.py"
+      ],
+      [
+        "S02",
+        "config.py"
+      ]
+    ],
+    "supported"
+  ],
+  [
+    "missing_argument",
+    {
+      "lib.py": "def compute(x, y):\n    return x + y\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "supported"
+  ],
+  [
+    "extra_argument",
+    {
+      "lib.py": "def compute():\n    return 1\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "supported"
+  ],
+  [
+    "wrong_keyword",
+    {
+      "lib.py": "def compute(value):\n    return value\n",
+      "consumer.py": "from lib import compute\n\ndef run():\n    return compute(x=3)\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "supported"
+  ],
+  [
+    "duplicate_binding",
+    {
+      "lib.py": "def compute(x, y):\n    return x + y\n",
+      "consumer.py": "from lib import compute\n\ndef run():\n    return compute(3, x=2)\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "supported"
+  ],
+  [
+    "two_missing_arguments",
+    {
+      "lib.py": "def compute(x, y, z):\n    return x+y+z\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "supported"
+  ],
+  [
+    "missing_keyword_only",
+    {
+      "lib.py": "def compute(x, *, y):\n    return x+y\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "unsupported"
+  ],
+  [
+    "unchanged",
+    {},
+    [],
+    "supported"
+  ],
+  [
+    "fixed_caller",
+    {
+      "lib.py": "def compute(x, y):\n    return x + y\n",
+      "consumer.py": "from lib import compute\n\ndef run():\n    return compute(3, 2)\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "default_argument",
+    {
+      "lib.py": "def compute(x, y=2):\n    return x + y\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "line_shift",
+    {
+      "lib.py": "\n\ndef compute(x):\n    return x * 2\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "body_only",
+    {
+      "lib.py": "def compute(x):\n    return x * 3\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "annotation_only",
+    {
+      "lib.py": "def compute(x: int) -> int:\n    return x * 2\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "added_function",
+    {
+      "lib.py": "def compute(x):\n    return x * 2\n\ndef extra():\n    return 9\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "remove_callee_and_caller",
+    {
+      "legacy.py": "# both removed\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "fixed_import",
+    {
+      "settings.py": "# removed\n",
+      "config.py": "def enabled():\n    return True\n"
+    },
+    [],
+    "supported"
+  ],
+  [
+    "optional_keyword",
+    {
+      "lib.py": "def compute(x, *, y=2):\n    return x+y\n"
+    },
+    [],
+    "unsupported"
+  ],
+  [
+    "unpacked_args",
+    {
+      "lib.py": "def compute(x, y):\n    return x + y\n",
+      "consumer.py": "from lib import compute\n\ndef run():\n    return compute(*(3,))\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "unsupported"
+  ],
+  [
+    "dynamic_call",
+    {
+      "lib.py": "def compute(x, y):\n    return x + y\n",
+      "consumer.py": "import lib\n\ndef run():\n    return getattr(lib, 'compute')(3)\n"
+    },
+    [
+      [
+        "S03",
+        "consumer.py"
+      ]
+    ],
+    "unsupported"
+  ]
+]

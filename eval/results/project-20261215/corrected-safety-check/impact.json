@@ -1,0 +1,121 @@
+{
+  "expected": [
+    "consumer",
+    "consumer.run",
+    "pipeline",
+    "pipeline.pipeline"
+  ],
+  "predicted": [
+    "consumer",
+    "consumer.run",
+    "pipeline",
+    "pipeline.pipeline"
+  ],
+  "paths": [
+    {
+      "affected_symbol": "lib.compute",
+      "reachable_symbol": "consumer",
+      "distance": 1,
+      "path": [
+        "lib.compute",
+        "consumer"
+      ],
+      "evidence": [
+        {
+          "edge_id": "edge_9a80e175aae3b045",
+          "kind": "IMPORTS",
+          "path": "consumer.py",
+          "span": [
+            1,
+            1
+          ]
+        }
+      ],
+      "classification": "potential"
+    },
+    {
+      "affected_symbol": "lib.compute",
+      "reachable_symbol": "consumer.run",
+      "distance": 1,
+      "path": [
+        "lib.compute",
+        "consumer.run"
+      ],
+      "evidence": [
+        {
+          "edge_id": "edge_db83a77c1a4a4663",
+          "kind": "CALLS",
+          "path": "consumer.py",
+          "span": [
+            4,
+            4
+          ]
+        }
+      ],
+      "classification": "potential"
+    },
+    {
+      "affected_symbol": "lib.compute",
+      "reachable_symbol": "pipeline.pipeline",
+      "distance": 2,
+      "path": [
+        "lib.compute",
+        "consumer.run",
+        "pipeline.pipeline"
+      ],
+      "evidence": [
+        {
+          "edge_id": "edge_db83a77c1a4a4663",
+          "kind": "CALLS",
+          "path": "consumer.py",
+          "span": [
+            4,
+            4
+          ]
+        },
+        {
+          "edge_id": "edge_21d2bd624d5ec12c",
+          "kind": "CALLS",
+          "path": "pipeline.py",
+          "span": [
+            4,
+            4
+          ]
+        }
+      ],
+      "classification": "potential"
+    },
+    {
+      "affected_symbol": "lib.compute",
+      "reachable_symbol": "pipeline",
+      "distance": 2,
+      "path": [
+        "lib.compute",
+        "consumer.run",
+        "pipeline"
+      ],
+      "evidence": [
+        {
+          "edge_id": "edge_db83a77c1a4a4663",
+          "kind": "CALLS",
+          "path": "consumer.py",
+          "span": [
+            4,
+            4
+          ]
+        },
+        {
+          "edge_id": "edge_6ea1dd74cfdc62c5",
+          "kind": "IMPORTS",
+          "path": "pipeline.py",
+          "span": [
+            1,
+            1
+          ]
+        }
+      ],
+      "classification": "potential"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,21 @@
+{
+  "original_results_preserved": true,
+  "corrections": [
+    {
+      "case": "broken_import",
+      "correction": "Removing the imported function leaves both an import (config.py:1, S02) and a call (config.py:4, S01) broken. Both findings are valid; original label omitted S01."
+    },
+    {
+      "case": "missing_keyword_only",
+      "correction": "Retain as a missed unsafe edit in overall recall. Keyword-only signatures are explicitly excluded by check_s03_arg_mismatch; exclude from supported-only accuracy."
+    },
+    {
+      "case": "optional_keyword",
+      "correction": "Keyword-only signatures are outside the checker scope; exclude from supported-only accuracy. This remains a safe-edit control in overall false-positive rate."
+    },
+    {
+      "case": "unpacked_args,dynamic_call",
+      "correction": "Both calls omit the newly required argument. Original empty labels meant expected abstention, not absence of a defect. Count both as missed S03 faults in overall recall; exclude from supported-only accuracy."
+    }
+  ]
+}
