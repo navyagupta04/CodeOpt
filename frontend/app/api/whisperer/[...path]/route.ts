@@ -42,9 +42,9 @@ async function forward(request: NextRequest, { params }: Context) {
     });
   } catch (error) {
     if (error instanceof Error && error.name === "TimeoutError") {
-      return NextResponse.json({ message: "Whisperer took too long. Reload the workspace to check whether the snapshot finished." }, { status: 504 });
+      return NextResponse.json({ message: "Code Opt took too long. Reload the workspace to check whether the snapshot finished." }, { status: 504 });
     }
-    return NextResponse.json({ message: "Cannot reach FastAPI. Start the Whisperer backend on port 8000 and retry." }, { status: 503 });
+    return NextResponse.json({ message: "Cannot reach the Code Opt API. Start the local backend and retry." }, { status: 503 });
   }
 }
 

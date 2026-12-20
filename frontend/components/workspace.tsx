@@ -120,11 +120,11 @@ export function WorkspaceShell({ children, onSignOut, signingOut, authMessage }:
       <button className="button quiet icon-button menu-toggle" aria-label={mobile ? "Close navigation" : "Open navigation"}
         aria-expanded={mobile} onClick={() => setMobile(!mobile)}>{mobile ? <X size={21} /> : <Menu size={21} />}</button>
       <Link href="/" className="brand" onClick={() => setMobile(false)}><Image src="/mark.svg" width={35} height={35} alt="" priority />
-        <span>Codebase <b>Whisperer</b></span></Link>
+        <span>Code <b>Opt</b></span></Link>
       <span className="breadcrumb">{links.find(([href]) => href === route)?.[1] ?? "Workspace"}</span>
       <div className="top-actions"><span className="local-label"><span />Local workspace</span>
-        <a className="button quiet icon-button" href="https://github.com/SuvirSarabhai/codebase-whisperer"
-          target="_blank" rel="noreferrer" title="Project on GitHub" aria-label="Project on GitHub"><Github size={21} /></a>
+        <a className="button quiet icon-button" href="https://github.com/navyagupta04/CodeOpt"
+          target="_blank" rel="noreferrer" title="Code Opt on GitHub" aria-label="Code Opt on GitHub"><Github size={21} /></a>
         <button className="button secondary sign-out" type="button" disabled={signingOut} onClick={onSignOut}>
           <LogOut size={16} />{signingOut ? "Signing out…" : "Sign out"}
         </button></div>

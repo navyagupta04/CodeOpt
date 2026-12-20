@@ -70,7 +70,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     if (response.status === 401) window.dispatchEvent(new Event("whisperer:session-expired"));
     const detail = result?.message ?? result?.detail;
     throw new Error(typeof detail === "string" ? detail : Array.isArray(detail)
-      ? detail.map((item) => item.msg).join(" · ") : "The Whisperer API did not return a result.");
+      ? detail.map((item) => item.msg).join(" · ") : "The Code Opt API did not return a result.");
   }
   return result as T;
 }

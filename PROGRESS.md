@@ -1,5 +1,12 @@
 # Progress
 
+## Code Opt web branding
+
+- The web app displays Code Opt, and the header’s GitHub icon opens
+  `navyagupta04/CodeOpt` in a new tab.
+- Verified the home page heading, browser title and GitHub click in the running
+  app. Frontend lint and type checking passed.
+
 ## Project metrics run — 2026-12-15
 
 - Benchmarked commit `d2416c5` locally. Added a reproducible development benchmark

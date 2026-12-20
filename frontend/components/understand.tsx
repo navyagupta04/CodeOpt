@@ -37,7 +37,7 @@ function Compose({ value, onChange, submit, pending, disabled, compact }: {
   value: Question; onChange: (value: Question) => void; submit: () => void;
   pending?: boolean; disabled?: boolean; compact?: boolean;
 }) {
-  const action = pending ? "Searching…" : value.external ? "Ask Whisperer" : "Search repository";
+  const action = pending ? "Searching…" : value.external ? "Ask Code Opt" : "Search repository";
   return <form className="composer" onSubmit={(e) => { e.preventDefault(); submit(); }}>
     <textarea aria-label="Repository question" placeholder="Ask a question about this repository…"
       required maxLength={1000} value={value.text} onChange={(e) => onChange({ ...value, text: e.target.value })}
@@ -73,7 +73,7 @@ export function Home() {
   const router = useRouter();
   return <div className="home">
     <div className="home-hero"><div className="hero-icon"><CodeXml size={33} strokeWidth={1.65} /></div>
-      <h1>Codebase Whisperer</h1>
+      <h1>Code Opt</h1>
       <p>Search your code, ask questions, and inspect source evidence.</p></div>
     <div className="home-context"><WorkspacePicker /><ContextLine /></div>
     <div className="home-controls">
@@ -350,7 +350,7 @@ export function Understand() {
             {active && <article className="transcript">
               <div className="user-question"><CircleUserRound size={21} aria-hidden="true" />
                 <span>{active.question.text}</span></div>
-              <div className="response"><div className="response-title"><CodeXml size={19} /><strong>Codebase Whisperer</strong>
+              <div className="response"><div className="response-title"><CodeXml size={19} /><strong>Code Opt</strong>
                 <Badge>{modeLabel(active.question.mode)}</Badge></div>
                 <p>{active.answer?.status === "answered" ? active.answer.answer :
                   active.answer?.status === "insufficient_evidence" ? "The retrieved source does not support an answer." :

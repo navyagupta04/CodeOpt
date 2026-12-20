@@ -55,7 +55,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   return <main className="auth-layout">
     <section className="panel auth-panel" aria-labelledby="auth-title">
       <div className="brand auth-brand"><Image src="/mark.svg" width={36} height={36} alt="" priority />
-        <span>Codebase <b>Whisperer</b></span></div>
+        <span>Code <b>Opt</b></span></div>
       <h1 id="auth-title">{session?.setupAllowed ? "Create your account" : "Sign in"}</h1>
       {!session && !message && <p role="status" className="muted">Checking your session…</p>}
       {session && !session.accountExists && !session.setupAllowed &&

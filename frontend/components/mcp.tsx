@@ -15,7 +15,7 @@ export function Mcp() {
   const { catalog, repo, snapshot } = useWorkspace();
   const report = catalog?.reports.find((item) => item.repo_id === repo?.repo_id);
   const python = catalog?.python ?? "/path/to/venv/bin/python";
-  const root = catalog?.root ?? "/path/to/Codebase-whisperer";
+  const root = catalog?.root ?? "/path/to/CodeOpt";
   const toml = "[mcp_servers.whisperer]\ncommand = " + JSON.stringify(python) +
     '\nargs = ["-m", "whisperer.mcp_server"]\ncwd = ' + JSON.stringify(root);
   const quote = (value: string) => "'" + value.replaceAll("'", "''") + "'";
@@ -28,7 +28,7 @@ export function Mcp() {
     "Use get_change_report to read " + (report?.report_id ?? "<report-id>") + " and explain its findings.",
   ];
   return <>
-    <PageHeading title="MCP integration" description="Connect a coding agent to Whisperer’s read-only search, impact, and report tools." />
+    <PageHeading title="MCP integration" description="Connect a coding agent to Code Opt’s read-only search, impact, and report tools." />
     <div className="stack mcp-content">
     <div className="split">
       <Panel title="Local server" icon={<Terminal size={18} />} action={<CopyButton value={launch} label="Copy command" />}>

@@ -3,7 +3,7 @@ import "./globals.css";
 import { AuthGate } from "@/components/auth";
 
 export const metadata: Metadata = {
-  title: "Codebase Whisperer",
+  title: "Code Opt",
   description: "Explore repository evidence and review the impact of Python changes.",
   icons: { icon: "/mark.svg" },
 };
